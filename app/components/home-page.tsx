@@ -10,7 +10,7 @@ export default function HomePage() {
           <Image
             width={56}
             height={56}
-            src="/Glossy Red R Orbit Icon.webp"
+            src="/logo.webp"
             alt=""
             preload
             className="size-12 rounded-xl object-contain sm:size-14"
