@@ -1,0 +1,224 @@
+"use client";
+
+import {
+  ArrowDownToLine,
+  Box,
+  Check,
+  ChevronDown,
+  X,
+} from "lucide-react";
+import confetti from "canvas-confetti";
+import { useEffect, useRef, useState } from "react";
+
+const architectures = [
+  {
+    name: "arm64-v8a",
+    file: "/recurly-arm64-v8a.apk",
+    label: "Android · ARM 64-bit",
+  },
+];
+
+const versions = ["1.0.0"];
+const githubUrl = "https://github.com/Steve-madlad/native-subscription.git";
+
+export default function DownloadControls() {
+  const [version, setVersion] = useState("1.0.0");
+  const [downloadOpen, setDownloadOpen] = useState(false);
+  const [versionOpen, setVersionOpen] = useState(false);
+  const [downloaded, setDownloaded] = useState(false);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const downloadMenuRef = useRef<HTMLDivElement>(null);
+  const versionMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function onPointerDown(event: PointerEvent) {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (!downloadMenuRef.current?.contains(target)) setDownloadOpen(false);
+      if (!versionMenuRef.current?.contains(target)) setVersionOpen(false);
+    }
+
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setDownloaded(false);
+        setDownloadOpen(false);
+        setVersionOpen(false);
+      }
+      if (downloaded && event.key === "Tab") {
+        const dialog = document.querySelector('[role="dialog"]');
+        const focusable = dialog?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+        );
+        if (!focusable?.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    if (downloaded) closeButtonRef.current?.focus();
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [downloaded]);
+
+  function startDownload(file: string) {
+    const anchor = document.createElement("a");
+    anchor.href = file;
+    anchor.download = "recurly.apk";
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setDownloadOpen(false);
+    setDownloaded(true);
+  }
+
+  function celebrateAndVisitGithub() {
+    confetti({
+      particleCount: 150,
+      spread: 90,
+      startVelocity: 38,
+      origin: { y: 0.65 },
+      colors: ["#f5694f", "#ffbf3f", "#243b6b", "#78b77b"],
+      disableForReducedMotion: true,
+    });
+    window.setTimeout(() => {
+      window.open(githubUrl, "_blank", "noopener,noreferrer");
+    }, 1200);
+  }
+
+  return (
+    <>
+      <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-5">
+        <div ref={downloadMenuRef} className="relative flex w-full rounded-full bg-accent text-white min-[480px]:w-auto">
+          <button
+            type="button"
+            onClick={() => startDownload(architectures[0].file)}
+            className="flex min-h-14 flex-1 items-center justify-center gap-3 rounded-l-full px-5 text-sm font-medium sm:text-base"
+          >
+            <ArrowDownToLine aria-hidden="true" className="size-5 shrink-0" />
+            Download Recurly
+          </button>
+          <button
+            type="button"
+            aria-label="Choose Android architecture"
+            aria-controls="download-options"
+            aria-expanded={downloadOpen}
+            onClick={() => {
+              setDownloadOpen((open) => !open);
+              setVersionOpen(false);
+            }}
+            className="flex min-h-14 items-center justify-center rounded-r-full border-l border-white/40 px-4"
+          >
+            <ChevronDown aria-hidden="true" className="size-5 shrink-0" />
+          </button>
+
+          {downloadOpen && (
+            <div id="download-options" aria-label="Android downloads" className="absolute left-0 top-full z-20 min-w-full overflow-hidden rounded-2xl border border-black/10 bg-white p-2 text-gray-900 shadow-xl">
+              {architectures.map((architecture) => (
+                <button
+                  key={architecture.name}
+                  type="button"
+                  onClick={() => startDownload(architecture.file)}
+                  className="flex w-full flex-col items-start rounded-xl px-4 py-3 text-left hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-accent"
+                >
+                  <span className="font-semibold">{architecture.name}</span>
+                  <span className="text-xs text-gray-600">{architecture.label}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div ref={versionMenuRef} className="relative w-full min-[480px]:w-auto">
+          <button
+            type="button"
+            aria-controls="version-options"
+            aria-expanded={versionOpen}
+            onClick={() => {
+              setVersionOpen((open) => !open);
+              setDownloadOpen(false);
+            }}
+            className="flex min-h-14 w-full items-center justify-start gap-3 rounded-full border border-gray-500 px-5 text-sm sm:text-base min-[480px]:min-w-60"
+          >
+            <Box aria-hidden="true" className="size-5 shrink-0" />
+            <span>Version {version}</span>
+            <ChevronDown aria-hidden="true" className="ml-auto size-5 shrink-0" />
+          </button>
+          {versionOpen && (
+            <div id="version-options" aria-label="App version" className="absolute left-0 top-full z-20 w-full rounded-2xl border border-black/10 bg-white p-2 text-gray-900 shadow-xl">
+              {versions.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  aria-pressed={version === item}
+                  onClick={() => {
+                    setVersion(item);
+                    setVersionOpen(false);
+                  }}
+                  className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-left hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-accent"
+                >
+                  Version {item}
+                  {version === item && <Check aria-hidden="true" className="ml-auto size-4" />}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {downloaded && (
+        <div
+          className="fixed inset-0 z-40 flex items-center justify-center bg-black/50 p-4"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setDownloaded(false);
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="thanks-title"
+            aria-describedby="thanks-copy"
+            className="relative w-full max-w-md rounded-3xl bg-background p-7 text-center shadow-2xl sm:p-9"
+          >
+            <button
+              ref={closeButtonRef}
+              type="button"
+              aria-label="Close dialog"
+              onClick={() => setDownloaded(false)}
+              className="absolute right-4 top-4 rounded-full p-2 hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <X aria-hidden="true" className="size-5" />
+            </button>
+            <div className="mx-auto mb-5 grid size-14 place-items-center rounded-full bg-accent/15 text-accent">
+              <Check aria-hidden="true" className="size-7" />
+            </div>
+            <h2 id="thanks-title" className="text-2xl font-bold">
+              Thanks for downloading Recurly!
+            </h2>
+            <p id="thanks-copy" className="mt-3 text-gray-700">
+              We hope it makes keeping track of subscriptions a little easier.
+              If you like the project, please consider giving it a star on GitHub.
+            </p>
+            <button
+              type="button"
+              onClick={celebrateAndVisitGithub}
+              className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 font-semibold text-white hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              Star the project on GitHub
+            </button>
+          </section>
+        </div>
+      )}
+    </>
+  );
+}
