@@ -32,7 +32,7 @@ export const metadata: Metadata = {
       "Track subscriptions, manage recurring plans, and review spending and renewal insights in one place.",
     images: [
       {
-        url: "/banner.png",
+        url: "/banner.webp",
         width: 1600,
         height: 900,
         alt: "Recurly subscription tracker shown on two phones",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     title: "Recurly | Subscription Tracker",
     description:
       "Track subscriptions, manage recurring plans, and review spending and renewal insights in one place.",
-    images: ["/banner.png"],
+    images: ["/banner.webp"],
   },
   robots: {
     index: true,

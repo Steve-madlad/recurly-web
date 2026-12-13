@@ -10,7 +10,7 @@ export default function HomePage() {
           <Image
             width={56}
             height={56}
-            src="/Glossy Red R Orbit Icon.png"
+            src="/Glossy Red R Orbit Icon.webp"
             alt=""
             preload
             className="size-12 rounded-xl object-contain sm:size-14"
@@ -24,7 +24,8 @@ export default function HomePage() {
               <h1 className="mb-4 max-w-[12ch] text-[clamp(2.5rem,12.8vw,3.25rem)] font-extrabold leading-[1.02] tracking-tight sm:max-w-none sm:text-5xl md:text-6xl 3xl:text-7xl">
                 Your subscriptions, under
                 <span className="bg-linear-to-r from-[#f5694f] to-[#ea7a53] bg-clip-text text-transparent">
-                  {" "}control.
+                  {" "}
+                  control.
                 </span>
               </h1>
               <p className="max-w-md text-base font-medium leading-relaxed text-gray-700 sm:text-lg">
@@ -37,18 +38,35 @@ export default function HomePage() {
 
             <div className="mt-1 flex w-full flex-wrap items-center justify-between gap-y-3 sm:mt-5 sm:justify-start sm:gap-x-5 lg:gap-x-3 xl:gap-x-5 min-[440px]:flex-nowrap max-[439px]:justify-start max-[439px]:gap-x-3">
               <div className="flex shrink-0 items-center gap-2 whitespace-nowrap text-sm sm:text-base lg:gap-1 lg:text-sm xl:gap-2 xl:text-base">
-                <ShieldCheck aria-hidden="true" className="size-5 shrink-0 sm:size-6 lg:size-5 xl:size-6" />
+                <ShieldCheck
+                  aria-hidden="true"
+                  className="size-5 shrink-0 sm:size-6 lg:size-5 xl:size-6"
+                />
                 <span className="min-[530px]:hidden">Secure</span>
-                <span className="hidden min-[530px]:inline">Secure and Private</span>
+                <span className="hidden min-[530px]:inline">
+                  Secure and Private
+                </span>
               </div>
-              <span aria-hidden="true" className="h-5 w-px shrink-0 bg-gray-800" />
+              <span
+                aria-hidden="true"
+                className="h-5 w-px shrink-0 bg-gray-800"
+              />
               <div className="flex shrink-0 items-center gap-2 whitespace-nowrap text-sm sm:text-base lg:gap-1 lg:text-sm xl:gap-2 xl:text-base">
-                <Zap aria-hidden="true" className="size-5 shrink-0 sm:size-6 lg:size-5 xl:size-6" />
+                <Zap
+                  aria-hidden="true"
+                  className="size-5 shrink-0 sm:size-6 lg:size-5 xl:size-6"
+                />
                 Fast &amp; Lightweight
               </div>
-              <span aria-hidden="true" className="h-5 w-px shrink-0 bg-gray-800" />
+              <span
+                aria-hidden="true"
+                className="h-5 w-px shrink-0 bg-gray-800"
+              />
               <div className="flex shrink-0 items-center gap-2 whitespace-nowrap text-sm sm:text-base lg:gap-1 lg:text-sm xl:gap-2 xl:text-base">
-                <Heart aria-hidden="true" className="size-5 shrink-0 sm:size-6 lg:size-5 xl:size-6" />
+                <Heart
+                  aria-hidden="true"
+                  className="size-5 shrink-0 sm:size-6 lg:size-5 xl:size-6"
+                />
                 Built with Care
               </div>
             </div>
@@ -57,7 +75,7 @@ export default function HomePage() {
           <Image
             width={1100}
             height={1000}
-            src="/Overlapping Subscription Management Phones.png"
+            src="/Overlapping Subscription Management Phones.webp"
             alt="Two phone screens showing Recurly subscription management"
             preload
             sizes="(max-width: 1023px) 100vw, 50vw"
