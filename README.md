@@ -1,5 +1,9 @@
 # Recurly
 
+<p>
+  <img src="public/banner.png" alt="Recurly subscription tracker app preview" width="100%" style="border-radius: 16px;" />
+</p>
+
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
