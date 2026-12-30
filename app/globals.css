@@ -1,15 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fff9e3;
+  --background: #fef2e1;
   --accent: #f5694f;
   --secondary: #ea7a53;
+  --blob-default: #75c9ad;
+  --blob-peach: #fcbeab;
+  --blob-yellow: #fed28c;
+  --blob-orange: #fcbf5f;
 }
 
 @theme {
   --breakpoint-3xl: 85rem;
   --color-background: var(--background);
   --color-accent: var(--accent);
+  --color-blob-default: var(--blob-default);
+  --color-blob-peach: var(--blob-peach);
+  --color-blob-yellow: var(--blob-yellow);
+  --color-blob-orange: var(--blob-orange);
    --font-sans: var(--font-jakarta-sans);
 }
 

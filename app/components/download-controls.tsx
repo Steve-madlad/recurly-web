@@ -1,13 +1,7 @@
 "use client";
 
-import {
-  ArrowDownToLine,
-  Box,
-  Check,
-  ChevronDown,
-  X,
-} from "lucide-react";
 import confetti from "canvas-confetti";
+import { ArrowDownToLine, Box, Check, ChevronDown, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const architectures = [
@@ -99,7 +93,10 @@ export default function DownloadControls() {
   return (
     <>
       <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-5">
-        <div ref={downloadMenuRef} className="relative flex w-full rounded-full bg-accent text-white min-[480px]:w-auto">
+        <div
+          ref={downloadMenuRef}
+          className="relative flex w-full rounded-full bg-accent text-white shadow-[0_10px_30px_rgba(245,105,79,0.28)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(245,105,79,0.36)] min-[480px]:w-auto"
+        >
           <button
             type="button"
             onClick={() => startDownload(architectures[0].file)}
@@ -123,7 +120,11 @@ export default function DownloadControls() {
           </button>
 
           {downloadOpen && (
-            <div id="download-options" aria-label="Android downloads" className="absolute left-0 top-full z-20 min-w-full overflow-hidden rounded-2xl border border-black/10 bg-white p-2 text-gray-900 shadow-xl">
+            <div
+              id="download-options"
+              aria-label="Android downloads"
+              className="absolute left-0 top-full z-20 min-w-full overflow-hidden rounded-2xl border border-black/10 bg-white p-2 text-gray-900 shadow-xl"
+            >
               {architectures.map((architecture) => (
                 <button
                   key={architecture.name}
@@ -132,14 +133,19 @@ export default function DownloadControls() {
                   className="flex w-full flex-col items-start rounded-xl px-4 py-3 text-left hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-accent"
                 >
                   <span className="font-semibold">{architecture.name}</span>
-                  <span className="text-xs text-gray-600">{architecture.label}</span>
+                  <span className="text-xs text-gray-600">
+                    {architecture.label}
+                  </span>
                 </button>
               ))}
             </div>
           )}
         </div>
 
-        <div ref={versionMenuRef} className="relative w-full min-[480px]:w-auto">
+        <div
+          ref={versionMenuRef}
+          className="relative w-full min-[480px]:w-auto"
+        >
           <button
             type="button"
             aria-controls="version-options"
@@ -148,14 +154,21 @@ export default function DownloadControls() {
               setVersionOpen((open) => !open);
               setDownloadOpen(false);
             }}
-            className="flex min-h-14 w-full items-center justify-start gap-3 rounded-full border border-gray-500 px-5 text-sm sm:text-base min-[480px]:min-w-60"
+            className="flex min-h-14 w-full items-center justify-start gap-3 rounded-full border border-gray-500 bg-background px-5 text-sm shadow-[0_8px_24px_rgba(68,64,60,0.12)] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(68,64,60,0.18)] sm:text-base min-[480px]:min-w-60"
           >
             <Box aria-hidden="true" className="size-5 shrink-0" />
             <span>Version {version}</span>
-            <ChevronDown aria-hidden="true" className="ml-auto size-5 shrink-0" />
+            <ChevronDown
+              aria-hidden="true"
+              className="ml-auto size-5 shrink-0"
+            />
           </button>
           {versionOpen && (
-            <div id="version-options" aria-label="App version" className="absolute left-0 top-full z-20 w-full rounded-2xl border border-black/10 bg-white p-2 text-gray-900 shadow-xl">
+            <div
+              id="version-options"
+              aria-label="App version"
+              className="absolute left-0 top-full z-20 w-full rounded-2xl border border-black/10 bg-white p-2 text-gray-900 shadow-xl"
+            >
               {versions.map((item) => (
                 <button
                   key={item}
@@ -168,7 +181,9 @@ export default function DownloadControls() {
                   className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-left hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-accent"
                 >
                   Version {item}
-                  {version === item && <Check aria-hidden="true" className="ml-auto size-4" />}
+                  {version === item && (
+                    <Check aria-hidden="true" className="ml-auto size-4" />
+                  )}
                 </button>
               ))}
             </div>
@@ -207,7 +222,8 @@ export default function DownloadControls() {
             </h2>
             <p id="thanks-copy" className="mt-3 text-gray-700">
               We hope it makes keeping track of subscriptions a little easier.
-              If you like the project, please consider giving it a star on GitHub.
+              If you like the project, please consider giving it a star on
+              GitHub.
             </p>
             <button
               type="button"

@@ -1,10 +1,11 @@
 import { Heart, ShieldCheck, Zap } from "lucide-react";
 import Image from "next/image";
+import { Blob } from "./blob";
 import DownloadControls from "./download-controls";
 
 export default function HomePage() {
   return (
-    <main className="min-h-dvh bg-background px-5 pt-4 pb-10 lg:pb-0 sm:px-8 sm:pt-6 lg:px-12 xl:px-20">
+    <main className="min-h-dvh relative z-10 overflow-hidden bg-background px-5 pt-4 pb-10 lg:pb-0 sm:px-8 sm:pt-6 lg:px-12 xl:px-20">
       <div className="mx-auto w-full max-w-384">
         <header className="flex items-center gap-3 sm:gap-5">
           <Image
@@ -72,17 +73,30 @@ export default function HomePage() {
             </div>
           </div>
 
-          <Image
-            width={1100}
-            height={1000}
-            src="/Overlapping Subscription Management Phones.webp"
-            alt="Two phone screens showing Recurly subscription management"
-            preload
-            sizes="(max-width: 1023px) 100vw, 50vw"
-            className="mx-auto h-auto max-h-[72dvh] w-full max-w-176 object-contain lg:place-self-center"
-          />
+          <HeroImage />
         </section>
       </div>
+
+      <Blob className="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 scale-x-[-1] scale-y-[-1] size-[clamp(18rem,70vw,25rem)] rounded-[40%_60%_70%_30%/40%_50%_20%_60%] lg:top-auto lg:right-auto lg:bottom-0 lg:left-0 lg:-translate-x-1/2 lg:translate-y-1/2 lg:scale-x-[1] lg:scale-y-[1] lg:size-100 lg:rounded-[40%_60%_70%_30%/40%_50%_50%_60%]" />
     </main>
+  );
+}
+
+function HeroImage() {
+  return (
+    <div className="relative">
+      <Image
+        width={1100}
+        height={1000}
+        src="/Overlapping Subscription Management Phones.webp"
+        alt="Two phone screens showing Recurly subscription management"
+        preload
+        sizes="(max-width: 1023px) 100vw, 50vw"
+        className="mx-auto h-auto max-h-[72dvh] w-full max-w-176 object-contain lg:place-self-center"
+      />
+      <Blob className="absolute top-0 right-0 bg-blob-peach h-[clamp(13rem,54vw,19.25rem)] w-[clamp(12rem,48vw,16.5rem)] rounded-[160%_160%_160%_160%/170%_170%_150%_150%] sm:h-77 sm:w-66" />
+      <Blob className="absolute bottom-5 left-0 origin-bottom-left scale-75 bg-blob-yellow size-[clamp(14rem,78vw,22.5rem)] rounded-[200%_200%_200%_200%/230%_205%_165%_180%] sm:scale-100 sm:size-90" />
+      <Blob className="absolute -top-10 -right-5 translate-y-3 origin-top-right scale-75 bg-blob-orange size-[clamp(3rem,12vw,3.75rem)] rounded-full sm:translate-y-0 sm:scale-100 sm:size-15" />
+    </div>
   );
 }
