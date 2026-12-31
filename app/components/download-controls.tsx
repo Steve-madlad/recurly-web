@@ -4,19 +4,40 @@ import confetti from "canvas-confetti";
 import { ArrowDownToLine, Box, Check, ChevronDown, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-const architectures = [
-  {
-    name: "arm64-v8a",
-    file: "/recurly-arm64-v8a.apk",
-    label: "Android · ARM 64-bit",
-  },
-];
+const versions = ["1.0.1", "1.0.0"] as const;
+type Version = (typeof versions)[number];
 
-const versions = ["1.0.0"];
+type Download = {
+  name: string;
+  file: string;
+  label: string;
+};
+
+const downloads: Record<Version, Download[]> = {
+  "1.0.1": [
+    {
+      name: "arm64-v8a",
+      file: "/recurly-arm64-v8a-v1.0.1.apk",
+      label: "Android · ARM 64-bit",
+    },
+    {
+      name: "General",
+      file: "/recurly-general-v1.0.1.rar",
+      label: "Android · General",
+    },
+  ],
+  "1.0.0": [
+    {
+      name: "arm64-v8a",
+      file: "/recurly-arm64-v8a-v1.0.0.apk",
+      label: "Android · ARM 64-bit",
+    },
+  ],
+};
 const githubUrl = "https://github.com/Steve-madlad/native-subscription.git";
 
 export default function DownloadControls() {
-  const [version, setVersion] = useState("1.0.0");
+  const [version, setVersion] = useState<Version>("1.0.1");
   const [downloadOpen, setDownloadOpen] = useState(false);
   const [versionOpen, setVersionOpen] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
@@ -68,7 +89,7 @@ export default function DownloadControls() {
   function startDownload(file: string) {
     const anchor = document.createElement("a");
     anchor.href = file;
-    anchor.download = "recurly.apk";
+    anchor.download = file.split("/").pop() ?? "recurly.apk";
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
@@ -99,7 +120,7 @@ export default function DownloadControls() {
         >
           <button
             type="button"
-            onClick={() => startDownload(architectures[0].file)}
+            onClick={() => startDownload(downloads[version][0].file)}
             className="flex min-h-14 flex-1 items-center justify-center gap-3 rounded-l-full px-5 text-sm font-medium sm:text-base"
           >
             <ArrowDownToLine aria-hidden="true" className="size-5 shrink-0" />
@@ -125,17 +146,29 @@ export default function DownloadControls() {
               aria-label="Android downloads"
               className="absolute left-0 top-full z-20 min-w-full overflow-hidden rounded-2xl border border-black/10 bg-white p-2 text-gray-900 shadow-xl"
             >
-              {architectures.map((architecture) => (
+              {downloads[version].map((architecture) => (
                 <button
                   key={architecture.name}
                   type="button"
                   onClick={() => startDownload(architecture.file)}
-                  className="flex w-full flex-col items-start rounded-xl px-4 py-3 text-left hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-accent"
+                  className="group flex w-full items-center rounded-xl px-4 py-3 text-left hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-accent"
                 >
-                  <span className="font-semibold">{architecture.name}</span>
-                  <span className="text-xs text-gray-600">
-                    {architecture.label}
+                  <span className="flex flex-col items-start">
+                    <span className="font-semibold">{architecture.name}</span>
+                    <span className="text-xs text-gray-600">
+                      {architecture.label}
+                    </span>
+                    {architecture.name === "arm64-v8a" && (
+                      <span className="mt-1 flex items-center gap-1 text-xs font-medium text-accent">
+                        Recommended
+                        <Check aria-hidden="true" className="size-3.5" />
+                      </span>
+                    )}
                   </span>
+                  <ArrowDownToLine
+                    aria-hidden="true"
+                    className="ml-auto size-5 shrink-0 text-accent opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                  />
                 </button>
               ))}
             </div>
