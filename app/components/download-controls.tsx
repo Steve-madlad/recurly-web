@@ -21,9 +21,9 @@ const downloads: Record<Version, Download[]> = {
       label: "Android · ARM 64-bit",
     },
     {
-      name: "General",
-      file: "/recurly-general-v1.0.1.rar",
-      label: "Android · General",
+      name: "Universal",
+      file: "/recurly-universal-v1.0.1.rar",
+      label: "Android · Universal",
     },
   ],
   "1.0.0": [
