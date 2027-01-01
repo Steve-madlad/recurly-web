@@ -1,7 +1,14 @@
 "use client";
 
 import confetti from "canvas-confetti";
-import { ArrowDownToLine, Box, Check, ChevronDown, X } from "lucide-react";
+import {
+  ArrowDownToLine,
+  Box,
+  Check,
+  ChevronDown,
+  Star,
+  X,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const versions = ["1.0.1", "1.0.0"] as const;
@@ -22,7 +29,7 @@ const downloads: Record<Version, Download[]> = {
     },
     {
       name: "Universal",
-      file: "/recurly-universal-v1.0.1.rar",
+      file: "https://github.com/Steve-madlad/native-subscription/releases/download/v1.0.1/recurly-universal.apk",
       label: "Android · Universal",
     },
   ],
@@ -88,8 +95,14 @@ export default function DownloadControls() {
 
   function startDownload(file: string) {
     const anchor = document.createElement("a");
-    anchor.href = file;
-    anchor.download = file.split("/").pop() ?? "recurly.apk";
+    const url = new URL(file, window.location.href);
+    anchor.href = url.href;
+    if (url.origin === window.location.origin) {
+      anchor.download = file.split("/").pop() ?? "recurly.apk";
+    } else {
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+    }
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
@@ -261,9 +274,14 @@ export default function DownloadControls() {
             <button
               type="button"
               onClick={celebrateAndVisitGithub}
-              className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-accent px-6 font-semibold text-white hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="mt-6 inline-flex gap-3 group min-h-12 items-center justify-center rounded-full bg-accent px-6 font-semibold text-white hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              Star the project on GitHub
+              Star the project on GitHub{" "}
+              <Star
+                color="yellow"
+                fill="yellow"
+                className="group-hover:-translate-y-1 group-hover:rotate-9 group-hover:scale-110 duration-200"
+              />
             </button>
           </section>
         </div>
